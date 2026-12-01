@@ -13,14 +13,22 @@ import { resume } from '../data/resume'
   <main id="main" class="container">
     <section class="resume">
       <header class="resume-header">
+        <p class="resume-eyebrow">RESUME</p>
         <h1>{resume.name}</h1>
         <p class="resume-title">{resume.title}</p>
+        <p class="resume-location">意向城市：{resume.location}</p>
         <ul class="resume-contacts">
           {resume.contacts.map((c) => (
             <li>
-              <a href={c.href} target="_blank" rel="noopener">
-                {c.label}: {c.value}
-              </a>
+              {c.href ? (
+                <a href={c.href} target="_blank" rel="noopener">
+                  {c.label} · {c.value}
+                </a>
+              ) : (
+                <span>
+                  {c.label} · {c.value}
+                </span>
+              )}
             </li>
           ))}
         </ul>
@@ -28,6 +36,78 @@ import { resume } from '../data/resume'
 
       <div class="resume-summary">
         <p>{resume.summary}</p>
+      </div>
+
+      <div class="resume-stats">
+        {resume.stats.map((s) => (
+          <div class="stat">
+            <strong>{s.value}</strong>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="section-title">实习经历</h2>
+      <div class="resume-experience">
+        {resume.experience.map((e) => (
+          <article class="card exp-card">
+            <div class="card-head">
+              <div>
+                <h3>{e.company}</h3>
+                <p class="role">{e.role}</p>
+              </div>
+              <span class="period">{e.period}</span>
+            </div>
+            <p class="desc">{e.description}</p>
+            <ul class="bullets">
+              {e.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+            <div class="tech">
+              {e.tech.map((t) => (
+                <span class="tech-tag">{t}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <h2 class="section-title">项目经历</h2>
+      <div class="resume-projects">
+        {resume.projects.map((p) => (
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>{p.name}</h3>
+                <p class="role">{p.meta}</p>
+              </div>
+              <span class="period">{p.period}</span>
+            </div>
+            <p class="desc">{p.description}</p>
+            <ul class="bullets">
+              {p.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+            <div class="card-foot">
+              <div class="tech">
+                {p.tech.map((t) => (
+                  <span class="tech-tag">{t}</span>
+                ))}
+              </div>
+              {p.repos && (
+                <div class="repos">
+                  {p.repos.map((r) => (
+                    <a href={r.href} target="_blank" rel="noopener">
+                      {r.label} ↗
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
 
       <h2 class="section-title">技术技能</h2>
@@ -48,28 +128,33 @@ import { resume } from '../data/resume'
       <div class="resume-education">
         {resume.education.map((e) => (
           <article class="card edu-card">
-            <h3>{e.degree}</h3>
-            <p class="edu-period">{e.period}</p>
-          </article>
-        ))}
-      </div>
-
-      <h2 class="section-title">项目经历</h2>
-      <div class="resume-projects">
-        {resume.projects.map((p) => (
-          <article class="card">
-            <h3>{p.name}</h3>
-            <p class="desc">{p.description}</p>
-            <div class="tech">
-              {p.tech.map((t) => (
-                <span class="tech-tag">{t}</span>
-              ))}
+            <div class="card-head">
+              <h3>{e.degree}</h3>
+              <span class="period">{e.period}</span>
             </div>
+            <p class="desc">{e.detail}</p>
           </article>
         ))}
       </div>
+      <p class="certificates">
+        <span>证书</span>
+        {resume.certificates.join(' ｜ ')}
+      </p>
 
-      <h2 class="section-title">自我评价</h2>
+      <h2 class="section-title">其他项目</h2>
+      <ul class="resume-side">
+        {resume.sideProjects.map((p) => (
+          <li>
+            <div class="side-head">
+              <strong>{p.name}</strong>
+              <span class="side-meta">{p.meta}</span>
+            </div>
+            <p>{p.description}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h2 class="section-title">工程习惯</h2>
       <ul class="resume-evaluation">
         {resume.evaluation.map((item) => (
           <li>{item}</li>
@@ -77,7 +162,7 @@ import { resume } from '../data/resume'
       </ul>
 
       <div class="resume-actions">
-        <!-- TODO: 待完整简历 PDF 完成后，取消 disabled 并填入 href 指向 PDF -->
+        <!-- TODO: 待匿名版简历 PDF 就绪后，取消 disabled 并填入 href 指向 PDF -->
         <button id="download-pdf" type="button" disabled>
           下载简历 PDF（即将上线）
         </button>
@@ -89,39 +174,60 @@ import { resume } from '../data/resume'
 
 <style>
   .resume {
-    padding-top: 4rem;
+    padding-top: 3rem;
   }
 
   .resume-header {
+    position: relative;
     text-align: center;
-    margin-bottom: 2.5rem;
+    padding: 2.5rem 1.5rem 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(180deg, var(--accent-soft), transparent 72%);
+  }
+
+  .resume-eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
   }
 
   .resume-header h1 {
     font-family: var(--font-brand);
     font-weight: normal;
-    font-size: 2.4rem;
-    margin: 0 0 0.5rem;
+    font-size: 2.6rem;
+    margin: 0 0 0.4rem;
   }
 
   .resume-title {
-    color: var(--accent-text);
+    color: var(--text);
     font-size: 1.1rem;
     font-weight: 600;
-    margin: 0 0 1rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .resume-location {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0 0 1.25rem;
   }
 
   .resume-contacts {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.75rem;
+    gap: 0.6rem;
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .resume-contacts a {
+  .resume-contacts a,
+  .resume-contacts span {
+    display: inline-block;
     padding: 0.35rem 1rem;
     border: 1px solid var(--border);
     border-radius: 999px;
@@ -146,10 +252,17 @@ import { resume } from '../data/resume'
     line-height: 1.8;
   }
 
-  .resume-skills {
+  .resume-experience {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .resume-skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem 2rem;
     margin-bottom: 2rem;
   }
 
@@ -182,8 +295,8 @@ import { resume } from '../data/resume'
   }
 
   .resume-projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 1rem;
     margin-bottom: 2rem;
   }
@@ -210,11 +323,84 @@ import { resume } from '../data/resume'
     flex: 1;
   }
 
-  .edu-period {
-    margin: 0;
-    color: var(--accent-text);
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .role {
+    margin: 0.15rem 0 0;
+    color: var(--text-muted);
     font-size: 0.85rem;
     font-weight: 600;
+  }
+
+  .period {
+    flex-shrink: 0;
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .bullets li {
+    position: relative;
+    padding-left: 1.1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+
+  .bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+  }
+
+  .repos {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .repos a {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .repos a:hover {
+    text-decoration-color: var(--text);
   }
 
   .tech {
@@ -227,7 +413,7 @@ import { resume } from '../data/resume'
     padding: 0.1rem 0.6rem;
     border-radius: 6px;
     background: var(--accent-soft);
-    color: var(--accent-text);
+    color: var(--text);
     font-size: 0.8rem;
     font-weight: 600;
   }
@@ -258,6 +444,83 @@ import { resume } from '../data/resume'
     background: var(--accent);
   }
 
+  .resume-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 0 0 2rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    text-align: center;
+  }
+
+  .stat strong {
+    color: var(--text);
+    font-size: 1.35rem;
+    line-height: 1.3;
+  }
+
+  .stat span {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .certificates {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin: -0.5rem 0 2rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .certificates span {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .resume-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+  }
+
+  .resume-side li {
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .side-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .side-meta {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .resume-side p {
+    margin: 0.25rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
   .resume-actions {
     display: flex;
     justify-content: center;
@@ -270,7 +533,51 @@ import { resume } from '../data/resume'
     border-radius: 8px;
     background: transparent;
     color: var(--text-muted);
+    font-family: inherit;
     font-size: 0.95rem;
     cursor: not-allowed;
+  }
+
+  @media (max-width: 640px) {
+    .resume-header {
+      padding: 2rem 1rem 1.5rem;
+    }
+
+    .resume-header h1 {
+      font-size: 2.1rem;
+    }
+
+    .resume-stats {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem 0.5rem;
+    }
+
+    .card-head {
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .period {
+      white-space: normal;
+    }
+  }
+
+  @media print {
+    :global(.nav),
+    :global(.footer) {
+      display: none;
+    }
+
+    .resume {
+      padding-top: 0;
+    }
+
+    .card {
+      break-inside: avoid;
+    }
+
+    .repos a {
+      color: inherit;
+    }
   }
 </style>

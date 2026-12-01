@@ -1,0 +1,89 @@
+---
+import { principles } from '../data/principles'
+---
+
+<section id="principles" class="principles">
+  <div class="container">
+    <h2 class="section-title">工作方式</h2>
+    <ol class="list">
+      {principles.map((item, i) => (
+        <li>
+          <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          <div class="body">
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <a class="more" href="/resume">
+      完整简历 →
+    </a>
+  </div>
+</section>
+
+<style>
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+
+  .num {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--text);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .body h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+  }
+
+  .body p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-wrap: pretty;
+  }
+
+  .more {
+    display: inline-flex;
+    margin-top: 1.75rem;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .more:hover {
+    text-decoration-color: var(--text);
+  }
+
+  @media (max-width: 720px) {
+    .list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+  }
+</style>

@@ -16,6 +16,11 @@ export const aboutIntro: string[] = [
   '现在家里和云上各有一台机器，跑着一套覆盖网络、存储、身份与媒体的服务栈，尽量把数据和账号留在自己手里。',
 ]
 
+export const aboutOutro =
+  '以上是常驻的一部分，全部走同一个网关与同一套身份 —— 登录一次，剩下的都认得你。唯一入口在顶部导航的'
+
+export const aboutOutroTerm = '服务台'
+
 export const serviceGroups: ServiceGroup[] = [
   {
     title: '网络',

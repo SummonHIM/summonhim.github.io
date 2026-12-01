@@ -53,9 +53,16 @@ import { projectGroups } from '../data/projects'
   }
 
   .group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin: 0 0 1rem;
-    font-size: 1.1rem;
-    color: var(--text-muted);
+    padding-left: 0.55rem;
+    border-left: 3px solid var(--accent);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
 
   .grid {
@@ -101,27 +108,35 @@ import { projectGroups } from '../data/projects'
     padding: 0.1rem 0.6rem;
     border-radius: 6px;
     background: var(--accent-soft);
-    color: var(--accent-text);
+    color: var(--text);
     font-size: 0.8rem;
     font-weight: 600;
   }
 
   .card-link {
-    color: var(--accent-text);
+    color: var(--text);
     font-size: 0.9rem;
     font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
   }
 
   .more {
     display: inline-flex;
     margin-top: 0.5rem;
-    color: var(--accent-text);
+    color: var(--text);
     font-size: 0.9rem;
     font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
   }
 
+  .card-link:hover,
   .more:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-color: var(--text);
   }
 </style>

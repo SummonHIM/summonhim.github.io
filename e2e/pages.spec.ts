@@ -5,8 +5,20 @@ test('首页渲染关键区块', async ({ page }) => {
   await expect(page.locator('.hero h1')).toHaveText('SummonHIM')
   await expect(page.locator('.hero .tagline')).toBeVisible()
   await expect(page.locator('#about')).toBeVisible()
+  await expect(page.locator('#principles')).toBeVisible()
   await expect(page.locator('#projects')).toBeVisible()
   await expect(page.locator('#him')).toBeVisible()
+})
+
+test('首页工作方式区块渲染四条', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('#principles h2')).toHaveText('工作方式')
+  const items = page.locator('#principles .list > li')
+  await expect(items).toHaveCount(4)
+  for (const item of await items.all()) {
+    await expect(item.locator('h3')).not.toBeEmpty()
+    await expect(item.locator('p')).not.toBeEmpty()
+  }
 })
 
 test('信任链页渲染信任卡片', async ({ page }) => {
@@ -31,6 +43,16 @@ test('未知路由渲染 404 页', async ({ page }) => {
   await page.goto('/does-not-exist')
   await expect(page.locator('.code')).toHaveText('404')
   await expect(page.locator('.home')).toBeVisible()
+})
+
+test('404 页导航不渲染失效的首页锚点', async ({ page }) => {
+  await page.goto('/does-not-exist')
+  const nav = page.locator('.nav')
+  await expect(nav.locator('nav.links')).toHaveCount(0)
+  await expect(nav.locator('a.brand')).toHaveAttribute('href', '/')
+  await expect(nav.locator('a, button')).toHaveCount(2)
+  await expect(nav.locator('[href="#about"]')).toHaveCount(0)
+  await expect(nav.locator('[href="#projects"]')).toHaveCount(0)
 })
 
 test('简历页渲染关键区块', async ({ page }) => {

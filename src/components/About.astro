@@ -1,5 +1,10 @@
 ---
-import { aboutIntro, serviceGroups } from '../data/about'
+import {
+  aboutIntro,
+  aboutOutro,
+  aboutOutroTerm,
+  serviceGroups,
+} from '../data/about'
 import Icon from './Icon.astro'
 ---
 
@@ -29,6 +34,10 @@ import Icon from './Icon.astro'
         </div>
       ))}
     </div>
+    <p
+      class="outro"
+      set:html={`${aboutOutro}<span class="term">${aboutOutroTerm}</span>。`}
+    />
   </div>
 </section>
 
@@ -60,11 +69,13 @@ import Icon from './Icon.astro'
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.85rem;
+    padding-left: 0.55rem;
+    border-left: 3px solid var(--accent);
+    color: var(--text);
     font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--accent-text);
+    letter-spacing: 0.06em;
   }
 
   .stack-group ul {
@@ -88,6 +99,18 @@ import Icon from './Icon.astro'
 
   .note {
     color: var(--text-muted);
+  }
+
+  .outro {
+    margin: 1.5rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  /* set:html 注入的节点拿不到 scoped 哈希，所以用 :global 选择 */
+  .outro :global(.term) {
+    color: var(--text);
+    font-weight: 600;
   }
 
   @media (max-width: 640px) {

@@ -74,6 +74,30 @@
 
   .icon {
     display: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  /* 移动端与 Nav 的 .back / .to-top 使用同一尺寸，保证三个按钮在手机端完全一致 */
+  @media (max-width: 640px) {
+    button {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+    }
+
+    /* 太阳/月亮/显示器的图形比 Nav 的箭头更满，缩到 16px 才与箭头观感一致 */
+    .icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    button {
+      width: 28px;
+      height: 28px;
+    }
   }
 
   html[data-theme-mode='light'] .icon-sun {

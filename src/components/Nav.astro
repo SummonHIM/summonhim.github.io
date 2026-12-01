@@ -4,7 +4,7 @@ import Logo from './Logo.astro'
 import { authentikUrl } from '../data/links'
 
 interface Props {
-  variant?: 'home' | 'page'
+  variant?: 'home' | 'page' | 'minimal'
 }
 
 const { variant = 'home' } = Astro.props
@@ -29,7 +29,7 @@ const items = [
             <a href={i.href}>{i.label}</a>
           ))}
           <a href={authentikUrl} target="_blank" rel="noopener">
-            控制台
+            服务台
           </a>
           <ThemeToggle />
         </nav>
@@ -74,6 +74,17 @@ const items = [
             </svg>
             <span>返回顶部</span>
           </a>
+          <ThemeToggle />
+        </div>
+      </>
+    )}
+    {variant === 'minimal' && (
+      <>
+        <a class="brand" href="/">
+          <Logo size={28} alt="SummonHIM" />
+          <span class="brand-text">SummonHIM</span>
+        </a>
+        <div class="actions">
           <ThemeToggle />
         </div>
       </>
@@ -128,23 +139,36 @@ const items = [
     color: var(--text);
   }
 
-  .back {
+  .back,
+  .to-top {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.4rem;
-    padding: 0.3rem 0.75rem;
+    height: 36px;
+    padding: 0 0.75rem;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: transparent;
     color: var(--text-muted);
+    /* button 默认不继承 body 字体，会退化成 Arial/宋体，字形与行高都对不上 */
+    font-family: inherit;
     font-size: 0.9rem;
+    line-height: 1;
     cursor: pointer;
     transition:
       color 0.15s ease,
       border-color 0.15s ease;
   }
 
-  .back:hover {
+  /* 行高固定为 1em，行盒与中文字形等高等宽，flex 居中即视觉居中 */
+  .back span,
+  .to-top span {
+    display: block;
+  }
+
+  .back:hover,
+  .to-top:hover {
     color: var(--text);
     border-color: var(--accent);
   }
@@ -153,27 +177,6 @@ const items = [
     display: flex;
     align-items: center;
     gap: 1.25rem;
-  }
-
-  .to-top {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.75rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition:
-      color 0.15s ease,
-      border-color 0.15s ease;
-  }
-
-  .to-top:hover {
-    color: var(--text);
-    border-color: var(--accent);
   }
 
   @media (hover: none) {
@@ -203,8 +206,16 @@ const items = [
       display: none;
     }
 
+    /* 移动端与 ThemeToggle 尺寸完全一致：置顶按钮为 30px 正方形 */
+    .back {
+      height: 30px;
+      padding: 0 0.5rem;
+    }
+
     .to-top {
-      padding: 0.3rem 0.5rem;
+      width: 30px;
+      height: 30px;
+      padding: 0;
     }
   }
 
@@ -222,9 +233,14 @@ const items = [
       font-size: 0.85rem;
     }
 
-    .back,
+    .back {
+      height: 28px;
+      padding: 0 0.4rem;
+    }
+
     .to-top {
-      padding: 0.25rem 0.4rem;
+      width: 28px;
+      height: 28px;
     }
   }
 </style>

@@ -58,7 +58,7 @@ import Icon from './Icon.astro'
   }
 
   .card h3 :global(.icon) {
-    color: var(--accent-text);
+    color: var(--accent);
   }
 
   .desc {
@@ -69,8 +69,16 @@ import Icon from './Icon.astro'
   }
 
   .link {
-    color: var(--accent-text);
+    color: var(--text);
     font-size: 0.9rem;
     font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .link:hover {
+    text-decoration-color: var(--text);
   }
 </style>

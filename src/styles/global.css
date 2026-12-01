@@ -15,7 +15,7 @@
   --text: #17171a;
   --text-muted: #6b7280;
   --accent: #ffb900;
-  --accent-text: #a16207;
+  --accent-ink: #17171a;
   --accent-soft: rgba(255, 185, 0, 0.12);
   --card: #ffffff;
   --border: #e5e7eb;
@@ -28,7 +28,6 @@ html[data-theme='dark'] {
   --text: #f2f2f3;
   --text-muted: #9ca3af;
   --accent: #ffb900;
-  --accent-text: #ffb900;
   --accent-soft: rgba(255, 185, 0, 0.14);
   --card: #1a1a1e;
   --border: #2a2a2f;
@@ -83,7 +82,7 @@ a {
   padding: 0.5rem 1rem;
   border-radius: 8px;
   background: var(--accent);
-  color: #17171a;
+  color: var(--accent-ink);
   font-weight: 600;
 }
 
@@ -96,8 +95,20 @@ section {
 }
 
 .section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   font-size: 1.6rem;
   margin: 0 0 1.5rem;
+}
+
+.section-title::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 1.1em;
+  border-radius: 3px;
+  background: var(--accent);
 }
 
 .prose {
@@ -120,8 +131,11 @@ section {
 }
 
 .prose a {
-  color: var(--accent-text);
+  color: var(--text);
   text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
 .prose ol,
