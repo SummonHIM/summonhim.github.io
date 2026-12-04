@@ -60,7 +60,7 @@ export const serviceGroups: ServiceGroup[] = [
       { name: 'Jellyfin', note: '影视库，多端播放' },
       { name: 'Stalwart', note: '邮件服务器，配置了 SPF / DMARC' },
       { name: 'Mumble', note: '低延迟开黑语音' },
-      { name: 'Matrix', note: '自建聊天服务器' },
+      { name: 'Fluxer', note: '自建语音聊天服务器' },
     ],
   },
   {

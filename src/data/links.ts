@@ -89,14 +89,7 @@ const rawLinks: Link[] = [
     value: 'SummonHIM',
     href: 'https://github.com/SummonHIM',
     availability: '不经常',
-  },
-  {
-    label: 'Matrix',
-    icon: 'matrix',
-    value: '@summonhim:matrix.summonhim.top',
-    href: 'https://matrix.to/#/@summonhim:matrix.summonhim.top',
-    availability: '不经常',
-  },
+  }
 ]
 
 /** 按在线频率从高到低排列，同频率保持声明顺序 */
