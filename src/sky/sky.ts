@@ -142,10 +142,13 @@ export async function initSky(): Promise<void> {
       altitudeMap[label.id] = localAltitude(label.v, hor)
     }
     // 彩蛋锚点：不绘制、不标注，仅决定男孩姿态。
-    altitudeMap.gaze = localAltitude(
-      raDecToVector(BOY_GAZE_ANCHOR.ra, BOY_GAZE_ANCHOR.dec),
-      hor,
-    )
+    // 只有天色足够暗（能真的看见星星）且天蝎座已升起时，男孩才抬头。
+    if (alt < -6) {
+      altitudeMap.gaze = localAltitude(
+        raDecToVector(BOY_GAZE_ANCHOR.ra, BOY_GAZE_ANCHOR.dec),
+        hor,
+      )
+    }
 
     const reaction = evaluateReactions(altitudeMap)
     if (boy) {

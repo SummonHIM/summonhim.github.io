@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro'
 import Icon from './Icon.astro'
-import { links } from '../lib/links'
+import { links, availabilityNote, availabilityLevel } from '../lib/links'
 import { profile } from '../consts'
 
 const qq = links.find((l) => l.label === 'QQ')
@@ -9,36 +9,54 @@ const qq = links.find((l) => l.label === 'QQ')
 
 <section class="identity">
   <div class="logo-wrap">
-    <Logo size={96} />
+    <Logo size={132} />
   </div>
   <h1>{profile.name}</h1>
 
   <div class="social">
     {links.map((l) => {
+      const level = availabilityLevel[l.availability]
       const inner = (
         <>
           <Icon name={l.icon} size={15} />
           <span>{l.label}</span>
+          <span class="sig" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
         </>
       )
-      return l.dialog ? (
-        <button
-          type="button"
-          class="pill"
-          data-dialog={l.dialog}
-          aria-haspopup="dialog"
-        >
-          {inner}
-        </button>
-      ) : (
-        <a
-          class="pill"
-          href={l.href}
-          target={l.href?.startsWith('mailto:') ? undefined : '_blank'}
-          rel="noopener"
-        >
-          {inner}
-        </a>
+      return (
+        <span class="social-wrap" data-level={level}>
+          {l.dialog ? (
+            <button
+              type="button"
+              class="pill"
+              data-dialog={l.dialog}
+              aria-haspopup="dialog"
+            >
+              {inner}
+            </button>
+          ) : (
+            <a
+              class="pill"
+              href={l.href}
+              target={l.href?.startsWith('mailto:') ? undefined : '_blank'}
+              rel="noopener"
+            >
+              {inner}
+            </a>
+          )}
+          <span class="tip" role="tooltip">
+            <span class="tip-bars" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
+            {availabilityNote[l.availability]}
+          </span>
+        </span>
       )
     })}
   </div>
@@ -130,6 +148,113 @@ const qq = links.find((l) => l.label === 'QQ')
     min-width: 0;
     max-width: 520px;
     margin-top: 1.6rem;
+  }
+
+  .social-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .sig {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 1.5px;
+    height: 10px;
+    margin-left: 1px;
+  }
+
+  .sig i,
+  .tip-bars i {
+    width: 2.5px;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: 0.3;
+  }
+
+  .sig i:nth-child(1),
+  .tip-bars i:nth-child(1) {
+    height: 4px;
+  }
+
+  .sig i:nth-child(2),
+  .tip-bars i:nth-child(2) {
+    height: 7px;
+  }
+
+  .sig i:nth-child(3),
+  .tip-bars i:nth-child(3) {
+    height: 10px;
+  }
+
+  .social-wrap[data-level='1'] {
+    --sig: #ef4444;
+  }
+
+  .social-wrap[data-level='2'] {
+    --sig: #eab308;
+  }
+
+  .social-wrap[data-level='3'] {
+    --sig: #22c55e;
+  }
+
+  .social-wrap[data-level='1'] .sig i:nth-child(1),
+  .social-wrap[data-level='2'] .sig i:nth-child(-n + 2),
+  .social-wrap[data-level='3'] .sig i {
+    background: var(--sig);
+    opacity: 1;
+  }
+
+  .tip {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    background: rgba(12, 16, 24, 0.96);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.76rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 4px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      visibility 0.15s;
+  }
+
+  .tip-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 10px;
+    color: var(--sig);
+  }
+
+  .tip-bars i {
+    background: currentColor;
+    opacity: 0.28;
+  }
+
+  .social-wrap[data-level='1'] .tip-bars i:nth-child(1),
+  .social-wrap[data-level='2'] .tip-bars i:nth-child(-n + 2),
+  .social-wrap[data-level='3'] .tip-bars i {
+    opacity: 1;
+  }
+
+  .social-wrap:hover .tip,
+  .social-wrap:focus-within .tip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
   }
 
   .pill {
@@ -247,6 +372,11 @@ const qq = links.find((l) => l.label === 'QQ')
       border-color: var(--border);
       background: rgba(255, 255, 255, 0.035);
       transform: none;
+    }
+
+    /* 触屏没有悬停，隐藏提示气泡，仅保留信号格颜色 */
+    .tip {
+      display: none;
     }
   }
 </style>
