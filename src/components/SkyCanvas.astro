@@ -1,0 +1,26 @@
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+
+<style>
+  .sky {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(
+        120% 80% at 50% 100%,
+        rgba(40, 66, 110, 0.22) 0%,
+        rgba(8, 12, 20, 0) 60%
+      ),
+      linear-gradient(180deg, #04060b 0%, #070a12 55%, #0a1120 100%);
+  }
+</style>
+
+<script>
+  import { initSky } from '../sky/sky'
+  initSky().catch((error) => {
+    console.error('[sky] failed to initialise', error)
+  })
+</script>

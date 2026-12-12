@@ -1,0 +1,147 @@
+<div id="boy-layer" class="ground" data-pose="look-down" aria-hidden="true">
+  <!-- decorative hills: full-bleed, may be cropped, that's fine -->
+  <svg
+    class="hills"
+    viewBox="0 0 1440 460"
+    preserveAspectRatio="xMidYMax slice"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <linearGradient
+        id="ridge-far"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        y1="286"
+        x2="0"
+        y2="372"
+      >
+        <stop offset="0" stop-color="#12203a" stop-opacity="0" />
+        <stop offset="1" stop-color="#12203a" stop-opacity="0.55" />
+      </linearGradient>
+      <linearGradient
+        id="ridge-near"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        y1="292"
+        x2="0"
+        y2="392"
+      >
+        <stop offset="0" stop-color="#070b12" stop-opacity="0" />
+        <stop offset="0.65" stop-color="#070b12" stop-opacity="0.85" />
+        <stop offset="1" stop-color="#070b12" stop-opacity="1" />
+      </linearGradient>
+      <linearGradient
+        id="ground-base"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        y1="392"
+        x2="0"
+        y2="460"
+      >
+        <stop offset="0" stop-color="#070b12" stop-opacity="1" />
+        <stop offset="1" stop-color="#04060a" stop-opacity="1" />
+      </linearGradient>
+    </defs>
+
+    <path
+      d="M0 460 L0 320 C 140 300 280 312 420 302 C 560 292 680 314 820 304 C 960 294 1100 312 1240 304 C 1340 298 1400 308 1440 304 L1440 460 Z"
+      fill="url(#ridge-far)"
+    />
+    <g fill="#0b1526" opacity="0.7">
+      <path d="M150 336 l10 -32 l10 32 z" />
+      <path d="M176 338 l8 -24 l8 24 z" />
+      <path d="M320 330 l9 -28 l9 28 z" />
+    </g>
+    <path
+      d="M0 460 L0 350 C 150 340 300 360 450 350 C 580 342 660 362 760 356 C 820 352 860 322 908 312 C 940 306 972 312 1010 326 C 1080 350 1180 366 1300 358 C 1360 354 1410 360 1440 356 L1440 460 Z"
+      fill="url(#ridge-near)"
+    />
+    <rect x="0" y="392" width="1440" height="68" fill="url(#ground-base)" />
+  </svg>
+
+  <!-- the boy: independent SVG anchored bottom, never clipped -->
+  <svg
+    class="boy-svg"
+    viewBox="60 44 168 180"
+    preserveAspectRatio="xMaxYMax meet"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g class="boy" transform="translate(140 200) scale(1)" fill="#03050a">
+      <!-- crossed legs -->
+      <path d="M-60 6 Q-58 -16 -22 -18 Q0 -26 22 -18 Q58 -16 60 6 Q30 16 0 16 Q-30 16 -60 6 Z" />
+      <!-- torso -->
+      <path d="M-26 4 Q-32 -30 -22 -56 Q-14 -74 0 -76 Q14 -74 22 -56 Q32 -30 26 4 Q13 10 0 10 Q-13 10 -26 4 Z" />
+      <!-- left arm propped behind -->
+      <path d="M-24 -52 Q-44 -44 -50 -14 Q-52 -2 -43 0 Q-37 0 -37 -7 Q-35 -32 -20 -44 Z" />
+      <!-- right arm resting -->
+      <path d="M22 -50 Q36 -34 34 -6 Q33 2 26 2 Q20 2 22 -6 Q24 -28 15 -40 Z" />
+      <g class="boy-head">
+        <!-- neck -->
+        <rect x="-8" y="-72" width="16" height="22" rx="7" />
+        <!-- head -->
+        <path d="M-18 -88 Q-20 -108 -2 -113 Q18 -118 27 -100 Q33 -86 24 -76 Q16 -68 3 -70 Q-12 -72 -18 -88 Z" />
+        <!-- hair bun -->
+        <circle cx="-15" cy="-101" r="9" />
+      </g>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .ground {
+    grid-row: 2;
+    position: relative;
+    width: 100%;
+    height: clamp(190px, 38vh, 440px);
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .hills {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .boy-svg {
+    position: absolute;
+    right: clamp(6%, 12vw, 20%);
+    bottom: 6%;
+    height: 86%;
+    width: auto;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+  }
+
+  .boy-head {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 1.6s cubic-bezier(0.33, 0, 0.2, 1);
+    will-change: transform;
+  }
+
+  #boy-layer[data-pose='look-up'] .boy-head {
+    transform: translateY(-2px) rotate(-14deg);
+  }
+
+  #boy-layer[data-pose='look-down'] .boy-head {
+    transform: rotate(7deg);
+  }
+
+  @media (max-width: 620px) {
+    .boy-svg {
+      right: 8%;
+      height: 80%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boy-head {
+      transition: none;
+    }
+  }
+</style>

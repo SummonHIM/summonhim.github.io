@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+---
+
+<Layout title="404" description="页面不存在。">
+  <Nav variant="page" />
+  <main id="main" class="doc">
+    <section class="notfound">
+      <p class="code">404</p>
+      <h1>页面不见了</h1>
+      <p class="hint">你访问的页面不存在，或者已经被移动。</p>
+      <a class="home" href="/">
+        返回首页
+      </a>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .notfound {
+    text-align: center;
+    padding: 4rem 1.5rem 6rem;
+  }
+
+  .code {
+    font-family: var(--font-brand);
+    font-weight: 700;
+    font-size: 5rem;
+    margin: 0;
+    color: var(--text);
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    margin: 1rem 0 0.5rem;
+  }
+
+  .hint {
+    color: var(--text-muted);
+    margin: 0 0 2rem;
+  }
+
+  .home {
+    display: inline-block;
+    padding: 0.6rem 1.5rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 700;
+    border-radius: 10px;
+  }
+</style>

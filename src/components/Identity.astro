@@ -1,0 +1,257 @@
+---
+import Logo from './Logo.astro'
+import Icon from './Icon.astro'
+import { links } from '../lib/links'
+import { profile } from '../consts'
+
+const qq = links.find((l) => l.label === 'QQ')
+---
+
+<section class="identity">
+  <div class="logo-wrap">
+    <Logo size={96} />
+  </div>
+  <h1>{profile.name}</h1>
+
+  <div class="social">
+    {links.map((l) => {
+      const inner = (
+        <>
+          <Icon name={l.icon} size={15} />
+          <span>{l.label}</span>
+        </>
+      )
+      return l.dialog ? (
+        <button
+          type="button"
+          class="pill"
+          data-dialog={l.dialog}
+          aria-haspopup="dialog"
+        >
+          {inner}
+        </button>
+      ) : (
+        <a
+          class="pill"
+          href={l.href}
+          target={l.href?.startsWith('mailto:') ? undefined : '_blank'}
+          rel="noopener"
+        >
+          {inner}
+        </a>
+      )
+    })}
+  </div>
+</section>
+
+<dialog
+  id="wechat-dialog"
+  class="contact-dialog"
+  aria-labelledby="wechat-title"
+>
+  <form method="dialog">
+    <button class="dialog-close" type="submit" aria-label="关闭">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+        <path
+          d="M3 3l10 10M13 3L3 13"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        ></path>
+      </svg>
+    </button>
+  </form>
+  <h2 id="wechat-title">微信</h2>
+  <p>
+    微信号：<strong>SummonHIM</strong>
+  </p>
+</dialog>
+
+<dialog id="qq-dialog" class="contact-dialog" aria-labelledby="qq-title">
+  <form method="dialog">
+    <button class="dialog-close" type="submit" aria-label="关闭">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+        <path
+          d="M3 3l10 10M13 3L3 13"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        ></path>
+      </svg>
+    </button>
+  </form>
+  <h2 id="qq-title">QQ</h2>
+  <p>
+    QQ 号：
+    <a class="dialog-link" href={qq?.href} target="_blank" rel="noopener">
+      <strong>{qq?.value}</strong>
+    </a>
+    <br />
+    QID：
+    <a class="dialog-link" href={qq?.href} target="_blank" rel="noopener">
+      {profile.name}
+    </a>
+  </p>
+</dialog>
+
+<style>
+  .identity {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    min-width: 0;
+    padding: 2rem 1rem 2.4rem;
+    max-width: 640px;
+  }
+
+  .logo-wrap {
+    filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.45));
+  }
+
+  h1 {
+    font-family: var(--font-brand);
+    font-weight: 700;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    letter-spacing: 0.01em;
+    margin: 1.1rem 0 0;
+    color: var(--text);
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  }
+
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
+    max-width: 520px;
+    margin-top: 1.6rem;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.86rem;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(3px);
+    transition:
+      color 0.16s ease,
+      border-color 0.16s ease,
+      background 0.16s ease,
+      transform 0.16s ease;
+  }
+
+  .pill:hover,
+  .pill:focus-visible {
+    color: var(--text);
+    border-color: var(--accent);
+    background: rgba(143, 227, 216, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .pill :global(.icon) {
+    opacity: 0.85;
+  }
+
+  .contact-dialog {
+    max-width: min(90vw, 340px);
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #12151c;
+    color: var(--text);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .contact-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+  }
+
+  .contact-dialog h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  .contact-dialog p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+
+  .contact-dialog strong {
+    color: var(--text);
+    font-size: 1.05rem;
+    user-select: all;
+  }
+
+  .dialog-link {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .dialog-close {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      background 0.15s ease;
+  }
+
+  .dialog-close:hover,
+  .dialog-close:focus-visible {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  @media (max-width: 480px) {
+    .social {
+      gap: 0.4rem;
+    }
+
+    .pill {
+      padding: 0.38rem 0.62rem;
+      font-size: 0.82rem;
+    }
+  }
+
+  @media (hover: none) {
+    .pill:hover {
+      color: var(--text-muted);
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.035);
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { initContactDialogs } from '../scripts/contact'
+  initContactDialogs()
+</script>

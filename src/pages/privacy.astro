@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+import { Content } from '../legal/privacy.md'
+---
+
+<Layout title="隐私政策" description="SummonHIM 应用服务隐私政策。">
+  <Nav variant="page" />
+  <main id="main" class="doc">
+    <div class="container">
+      <article class="prose">
+        <Content />
+      </article>
+    </div>
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,13 @@
+Sky data credits
+================
+
+Star, constellation and Milky Way data are derived from d3-celestial
+(https://github.com/ofrohn/d3-celestial, BSD-3-Clause), which compiles:
+
+  - Stars: XHIP, An Extended Hipparcos Compilation (Anderson E., Francis C., 2012)
+  - Constellation lines: IAU constellation page, modified by d3-celestial
+  - Milky Way outline: Jose R. Vieira, skymap.com
+
+Coordinates are J2000. Data has been trimmed and rounded for this site.
+Celestial positions are computed in the browser with Astronomy Engine
+(https://github.com/cosinekitty/astronomy, MIT).

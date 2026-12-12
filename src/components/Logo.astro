@@ -1,0 +1,41 @@
+---
+import markRaw from '../assets/mark.svg?raw'
+
+interface Props {
+  size?: number
+  class?: string
+}
+
+const { size = 96, class: className = '' } = Astro.props
+
+// Recolor the fixed palette to theme-aware tokens so one mark works in both themes.
+const svg = markRaw
+  .replace(/<title>.*?<\/title>/s, '')
+  .replace(/#C9CFD6/g, 'currentColor')
+  .replace(/#8FE3D8/g, 'var(--accent)')
+  .replace(/\swidth="\d+"/, '')
+  .replace(/\sheight="\d+"/, '')
+  .replace('<svg ', '<svg class="logo-svg" aria-hidden="true" ')
+---
+
+<span
+  class:list={['logo', className]}
+  style={`--logo-size:${size}px`}
+  role="img"
+  aria-label="SummonHIM"
+  set:html={svg}
+/>
+
+<style>
+  .logo {
+    display: inline-flex;
+    line-height: 0;
+    color: var(--text);
+  }
+
+  .logo :global(.logo-svg) {
+    display: block;
+    width: var(--logo-size);
+    height: auto;
+  }
+</style>

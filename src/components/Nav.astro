@@ -1,0 +1,173 @@
+---
+import Logo from './Logo.astro'
+import Icon from './Icon.astro'
+import ThemeToggle from './ThemeToggle.astro'
+import { AUTHENTIK_URL } from '../consts'
+
+interface Props {
+  variant?: 'home' | 'page'
+}
+
+const { variant = 'home' } = Astro.props
+---
+
+<header class:list={['nav', `nav--${variant}`]}>
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="SummonHIM 首页">
+      <Logo size={26} />
+      <span class="brand-text">SummonHIM</span>
+    </a>
+
+    {variant === 'home' ? (
+      <a class="service" href={AUTHENTIK_URL} target="_blank" rel="noopener">
+        服务台
+      </a>
+    ) : (
+      <div class="actions">
+        <button id="back-btn" class="pill" type="button">
+          <Icon name="arrow-left" size={16} />
+          <span>返回</span>
+        </button>
+        <a class="pill icon-only" href="#top" aria-label="返回顶部">
+          <Icon name="arrow-up" size={16} />
+        </a>
+        <ThemeToggle />
+      </div>
+    )}
+  </div>
+</header>
+
+<style>
+  .nav {
+    z-index: 20;
+  }
+
+  .nav--home {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .nav--page {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    height: 60px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--text);
+  }
+
+  .nav--home .brand {
+    filter: drop-shadow(0 1px 8px rgba(0, 0, 0, 0.45));
+  }
+
+  .brand-text {
+    font-family: var(--font-brand);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+  }
+
+  .service {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .service:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  .actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    height: 34px;
+    padding: 0 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.88rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .pill:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  .pill.icon-only {
+    width: 34px;
+    padding: 0;
+  }
+
+  @media (max-width: 560px) {
+    .nav-inner {
+      height: 54px;
+      padding: 0 1rem;
+    }
+
+    .brand-text {
+      display: none;
+    }
+
+    .pill span {
+      display: none;
+    }
+
+    .pill {
+      width: 34px;
+      padding: 0;
+    }
+  }
+
+  @media (hover: none) {
+    .service:hover,
+    .pill:hover {
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+  }
+</style>
+
+<script>
+  import { initBackButton } from '../scripts/back'
+  initBackButton()
+</script>

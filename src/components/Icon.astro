@@ -1,0 +1,33 @@
+---
+import { icons, type IconName } from '../lib/icons'
+
+interface Props {
+  name: IconName
+  size?: number
+  class?: string
+}
+
+const { name, size = 16, class: className = '' } = Astro.props
+---
+
+<span
+  class:list={['icon', className]}
+  style={`--icon-size:${size}px`}
+  aria-hidden="true"
+  set:html={icons[name]}
+/>
+
+<style>
+  .icon {
+    display: inline-flex;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    line-height: 0;
+  }
+
+  .icon :global(svg) {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+</style>

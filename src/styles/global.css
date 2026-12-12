@@ -1,0 +1,171 @@
+@font-face {
+  font-family: 'Gelasio';
+  src: url('/fonts/Gelasio-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --font-brand: 'Gelasio', Georgia, 'Times New Roman', serif;
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --bg: #0b0c0e;
+  --text: #e7ebef;
+  --text-muted: #8a93a0;
+  --accent: #8fe3d8;
+  --accent-ink: #0b0c0e;
+  --card: rgba(255, 255, 255, 0.03);
+  --border: rgba(201, 207, 214, 0.16);
+  --maxw: 760px;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #1b1f24;
+  --text-muted: #5a6472;
+  --accent: #0f7f72;
+  --accent-ink: #ffffff;
+  --card: #f7f8fa;
+  --border: #e3e7ec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---- Legal / prose pages ---- */
+
+.doc {
+  flex: 1;
+  width: 100%;
+  padding: 4.5rem 0 5rem;
+}
+
+.prose {
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+.prose h1 {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+.prose h2 {
+  font-size: 1.25rem;
+  margin: 2.4rem 0 0.75rem;
+}
+
+.prose p {
+  margin: 0.75rem 0;
+  color: var(--text);
+}
+
+.prose li {
+  margin: 0.35rem 0;
+}
+
+.prose ol,
+.prose ul {
+  padding-left: 1.4rem;
+  margin: 0.75rem 0;
+}
+
+.prose li > ol,
+.prose li > ul {
+  margin: 0.25rem 0;
+}
+
+.prose strong {
+  font-weight: 700;
+}
+
+.prose a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.prose hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

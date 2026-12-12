@@ -1,0 +1,111 @@
+---
+import { UPTIME_URL } from '../consts'
+
+interface Props {
+  variant?: 'ground' | 'plain'
+}
+
+const { variant = 'plain' } = Astro.props
+const year = new Date().getFullYear()
+---
+
+<footer class:list={['footer', `footer--${variant}`]}>
+  <div class="footer-inner">
+    <nav class="legal" aria-label="站点链接">
+      <a href="/trust">信任链</a>
+      <span class="sep">·</span>
+      <a href="/tos">服务条款</a>
+      <span class="sep">·</span>
+      <a href="/privacy">隐私政策</a>
+      <span class="sep">·</span>
+      <a href={UPTIME_URL} target="_blank" rel="noopener">
+        运行状态
+      </a>
+    </nav>
+    <p class="copy">
+      © {year} <span>Summon</span>
+      <span id="him" role="button" tabindex="0">
+        HIM
+      </span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    z-index: 12;
+  }
+
+  .footer--plain {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 0;
+  }
+
+  .footer--ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.5rem 0 max(0.85rem, env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    text-align: center;
+    padding: 0 1.25rem;
+  }
+
+  .legal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    pointer-events: auto;
+  }
+
+  .legal a {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    transition: color 0.15s ease;
+  }
+
+  .legal a:hover {
+    color: var(--text);
+  }
+
+  .footer--ground .legal a:hover {
+    color: var(--accent);
+  }
+
+  .sep {
+    color: var(--border);
+  }
+
+  .copy {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    pointer-events: auto;
+  }
+
+  #him {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  #him:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+</style>
+
+<script>
+  import { initHimEasterEgg } from '../scripts/him'
+  initHimEasterEgg()
+</script>

@@ -1,0 +1,108 @@
+---
+import '../styles/global.css'
+import { SITE, SITE_NAME, profile } from '../consts'
+
+interface Props {
+  title?: string
+  description?: string
+  /** 首页锁定深色，不提供主题切换 */
+  lockTheme?: boolean
+}
+
+const {
+  title = SITE_NAME,
+  description = 'SummonHIM 的个人主页：一块按此刻此地上空的真实星空。',
+  lockTheme = false,
+} = Astro.props
+
+const isHome = title === SITE_NAME
+const pageTitle = isHome ? SITE_NAME : `${title} - ${SITE_NAME}`
+const pageUrl = new URL(Astro.url.pathname, SITE).href
+const ogImage = `${SITE}/og.png`
+
+const personLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: SITE,
+  image: ogImage,
+  sameAs: [
+    'https://github.com/SummonHIM',
+    'https://steamcommunity.com/id/SummonHIM',
+    'https://space.bilibili.com/21899295',
+    'https://bsky.app/profile/summonhim.bsky.summonhim.top',
+    'https://t.me/SummonHIM',
+    'https://x.com/SummonH1M',
+  ],
+})
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-theme-mode="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    {lockTheme && <meta name="theme-color" content="#0b0c0e" />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link
+      rel="preload"
+      href="/fonts/Gelasio-Bold.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <script type="application/ld+json" set:html={personLd}></script>
+    <script is:inline define:vars={{ lockTheme }}>
+      ;(function () {
+        var root = document.documentElement
+        if (lockTheme) {
+          root.setAttribute('data-theme', 'dark')
+          root.setAttribute('data-theme-mode', 'dark')
+          return
+        }
+        try {
+          var stored = localStorage.getItem('theme-mode')
+          var mode =
+            stored === 'light' || stored === 'dark' || stored === 'system'
+              ? stored
+              : 'system'
+          var theme =
+            mode === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+              : mode
+          root.setAttribute('data-theme', theme)
+          root.setAttribute('data-theme-mode', mode)
+        } catch (e) {
+          root.setAttribute('data-theme', 'dark')
+          root.setAttribute('data-theme-mode', 'system')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <span id="top"></span>
+    <a class="skip-link" href="#main">
+      跳到主要内容
+    </a>
+    <slot />
+  </body>
+</html>
