@@ -58,7 +58,12 @@ const { variant = 'home' } = Astro.props
     position: sticky;
     top: 0;
     background: var(--bg);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+
+  .nav--page.scrolled {
+    border-bottom-color: var(--border);
   }
 
   .nav-inner {
@@ -174,5 +179,7 @@ const { variant = 'home' } = Astro.props
 
 <script>
   import { initBackButton } from '../scripts/back'
+  import { initNavBorder } from '../scripts/nav'
   initBackButton()
+  initNavBorder()
 </script>
