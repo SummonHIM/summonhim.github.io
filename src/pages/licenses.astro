@@ -1,0 +1,141 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+import { sources } from '../lib/sources'
+---
+
+<Layout
+  title="开源许可"
+  description="SummonHIM 站点所使用的开源项目、公开数据与各自许可证。"
+>
+  <Nav variant="page" />
+  <main id="main" class="doc">
+    <div class="container">
+      <article class="prose licenses">
+        <h1>开源许可</h1>
+        <p class="lead">
+          本站由以下开源项目与公开数据构建。感谢作者与社区的贡献，下列各项目均按其自身许可证授权使用。
+        </p>
+
+        <ul class="source-list">
+          {
+            sources.map((source) => (
+              <li class="source">
+                <div class="source-head">
+                  <a
+                    class="source-name"
+                    href={source.href}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {source.name}
+                  </a>
+                  <a
+                    class="badge"
+                    href={source.licenseUrl}
+                    target="_blank"
+                    rel="noopener"
+                    title={`查看 ${source.name} 的许可证`}
+                  >
+                    {source.license}
+                  </a>
+                </div>
+                <p class="source-note">{source.note}</p>
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="foot-note">
+          完整的星空数据来源与原始版权说明，另见站点目录下的
+          <code>/sky/CREDITS.txt</code>。
+        </p>
+      </article>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .licenses {
+    max-width: 720px;
+  }
+
+  .lead {
+    color: var(--text-muted);
+    margin: 0 0 2rem;
+  }
+
+  .source-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .source {
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .source-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .source-name {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .source-name:hover {
+    color: var(--accent);
+  }
+
+  .badge {
+    flex: none;
+    padding: 0.12rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    white-space: nowrap;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .badge:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  .source-note {
+    margin: 0.35rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .foot-note {
+    margin: 2rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+
+  .foot-note code {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+    background: var(--card);
+    border: 1px solid var(--border);
+  }
+</style>

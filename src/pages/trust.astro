@@ -22,29 +22,6 @@ const cards = [
     href: 'https://keys.openpgp.org/search?q=93BE38C911A4727FE39B8447A6C38E9EE548F835',
   },
 ]
-
-const sources = [
-  {
-    name: 'Astronomy Engine',
-    note: '天体位置计算，MIT',
-    href: 'https://github.com/cosinekitty/astronomy',
-  },
-  {
-    name: 'd3-celestial',
-    note: '恒星、星座与银河数据，BSD-3-Clause',
-    href: 'https://github.com/ofrohn/d3-celestial',
-  },
-  {
-    name: 'Hipparcos / IAU / Stellarium',
-    note: '星表、星座连线与名称来源',
-    href: 'https://www.iau.org/public/themes/constellations/',
-  },
-  {
-    name: 'Gelasio',
-    note: '标识字体，SIL OFL',
-    href: 'https://fonts.google.com/specimen/Gelasio',
-  },
-]
 ---
 
 <Layout title="信任链" description="获取我的身份凭据，建立信任。">
@@ -58,53 +35,38 @@ const sources = [
         </header>
 
         <div class="cards">
-          {cards.map((card) => (
-            <div class="card">
-              <span class="card-title">
-                {card.title}
+          {
+            cards.map((card) => (
+              <div class="card">
+                <span class="card-title">
+                  {card.title}
+                  <a
+                    class="help"
+                    href={card.help}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={card.helpLabel}
+                  >
+                    ?
+                  </a>
+                </span>
+                {card.fingerprint ? (
+                  <span class="card-fp">{card.fingerprint}</span>
+                ) : (
+                  <span class="card-desc">{card.desc}</span>
+                )}
                 <a
-                  class="help"
-                  href={card.help}
+                  class="card-cta"
+                  href={card.href}
                   target="_blank"
                   rel="noopener"
-                  aria-label={card.helpLabel}
                 >
-                  ?
+                  {card.cta}
                 </a>
-              </span>
-              {card.fingerprint ? (
-                <span class="card-fp">{card.fingerprint}</span>
-              ) : (
-                <span class="card-desc">{card.desc}</span>
-              )}
-              <a
-                class="card-cta"
-                href={card.href}
-                target="_blank"
-                rel="noopener"
-              >
-                {card.cta}
-              </a>
-            </div>
-          ))}
+              </div>
+            ))
+          }
         </div>
-
-        <section class="sources">
-          <h2>开源与数据来源</h2>
-          <p class="sources-lead">
-            首页星图由以下开源项目与公开数据构建，在此致谢。
-          </p>
-          <ul class="source-list">
-            {sources.map((source) => (
-              <li>
-                <a href={source.href} target="_blank" rel="noopener">
-                  <span class="source-name">{source.name}</span>
-                  <span class="source-note">{source.note}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
       </section>
     </div>
   </main>
@@ -215,66 +177,5 @@ const sources = [
     text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
-  }
-
-  .sources {
-    margin-top: 3.5rem;
-  }
-
-  .sources h2 {
-    font-size: 1.2rem;
-    margin: 0 0 0.4rem;
-  }
-
-  .sources-lead {
-    color: var(--text-muted);
-    font-size: 0.92rem;
-    margin: 0 0 1rem;
-  }
-
-  .source-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-top: 1px solid var(--border);
-  }
-
-  .source-list li {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .source-list a {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.8rem 0.2rem;
-    transition: color 0.15s ease;
-  }
-
-  .source-list a:hover {
-    color: var(--accent);
-  }
-
-  .source-name {
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
-
-  .source-note {
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    text-align: right;
-  }
-
-  @media (max-width: 480px) {
-    .source-list a {
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-
-    .source-note {
-      text-align: left;
-    }
   }
 </style>
