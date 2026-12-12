@@ -12,15 +12,24 @@ const year = new Date().getFullYear()
 <footer class:list={['footer', `footer--${variant}`]}>
   <div class="footer-inner">
     <nav class="legal" aria-label="站点链接">
-      <a href="/trust">信任链</a>
-      <span class="sep">·</span>
-      <a href="/tos">服务条款</a>
-      <span class="sep">·</span>
-      <a href="/privacy">隐私政策</a>
-      <span class="sep">·</span>
-      <a href="/licenses">开源许可</a>
-      <span class="sep">·</span>
-      <a href={UPTIME_URL} target="_blank" rel="noopener">运行状态</a>
+      <div class="legal-row">
+        <a href="/trust">信任链</a>
+        <span class="sep">·</span>
+        <a href="/licenses">开源许可</a>
+        <span class="sep">·</span>
+        <a
+          href="https://github.com/SummonHIM/summonhim.github.io"
+          target="_blank"
+          rel="noopener">源代码</a
+        >
+      </div>
+      <div class="legal-row">
+        <a href="/tos">服务条款</a>
+        <span class="sep">·</span>
+        <a href="/privacy">隐私政策</a>
+        <span class="sep">·</span>
+        <a href={UPTIME_URL} target="_blank" rel="noopener">运行状态</a>
+      </div>
     </nav>
     <p class="copy">
       © {year} <span>Summon</span><span id="him">HIM</span>
@@ -39,11 +48,10 @@ const year = new Date().getFullYear()
   }
 
   .footer--ground {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    position: relative;
+    grid-row: 3;
     padding: 0.5rem 0 max(0.85rem, env(safe-area-inset-bottom));
+    background: #04060a;
     pointer-events: none;
   }
 
@@ -58,11 +66,18 @@ const year = new Date().getFullYear()
 
   .legal {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    pointer-events: auto;
+  }
+
+  .legal-row {
+    display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
     gap: 0.5rem;
-    pointer-events: auto;
   }
 
   .legal a {

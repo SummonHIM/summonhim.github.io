@@ -1,5 +1,5 @@
 import type { Camera } from './projection'
-import { horizonPath, projectLocal } from './projection'
+import { projectLocal } from './projection'
 import type { BodyPoint, Horizon } from './astronomy'
 import { equatorialToLocal } from './astronomy'
 import { altAzToVector, type Vec3 } from './vec'
@@ -22,11 +22,17 @@ export interface CatalogLabel {
   id: string
 }
 
+export interface MwRing {
+  points: Vec3[]
+  /** 亮度层级（1 最暗的外晕 … 5 最亮的银心），用来让银河由外向内渐亮。 */
+  weight: number
+}
+
 export interface Catalog {
   stars: CatalogStar[]
   segments: CatalogSegment[]
   labels: CatalogLabel[]
-  mw: Vec3[][]
+  mw: MwRing[]
 }
 
 export interface RenderOptions {
@@ -150,45 +156,52 @@ export function renderSky(options: RenderOptions): void {
   ctx.fillStyle = hazeGrad
   ctx.fillRect(0, hazeTopY, width, height - hazeTopY)
 
-  // --- milky way (clipped to above the horizon; softened) ---
-  ctx.save()
-  const clip = horizonPath(cam)
-  if (clip) ctx.clip(clip)
-  ctx.globalCompositeOperation = 'lighter'
-  ctx.filter = 'blur(10px)'
-  const mwAlpha = 0.05 * (1 - 0.6 * daylight)
-  for (const ring of catalog.mw) {
-    const path = new Path2D()
-    let started = false
-    let anyVisible = false
-    for (const v of ring) {
-      const local = equatorialToLocal(v, hor)
-      if (local.alt < -2) {
-        started = false
-        continue
+  // --- milky way (soft glow; fills the whole canvas, no horizon clip) ---
+  {
+    const mwLayer = document.createElement('canvas')
+    mwLayer.width = Math.max(1, Math.round(width))
+    mwLayer.height = Math.max(1, Math.round(height))
+    const mwCtx = mwLayer.getContext('2d')
+    if (mwCtx) {
+      mwCtx.globalCompositeOperation = 'lighter'
+      for (const { points, weight } of catalog.mw) {
+        const path = new Path2D()
+        let started = false
+        let anyVisible = false
+        for (const v of points) {
+          const local = equatorialToLocal(v, hor)
+          const p = projectLocal(local.enu, cam)
+          if (!p.front || !Number.isFinite(p.x) || !Number.isFinite(p.y)) {
+            started = false
+            continue
+          }
+          if (!started) {
+            path.moveTo(p.x, p.y)
+            started = true
+          } else {
+            path.lineTo(p.x, p.y)
+          }
+          anyVisible = true
+        }
+        if (anyVisible) {
+          // 外晕很淡，越靠近银心越亮，形成柔和的内高光。
+          const k = Math.max(0, Math.min(5, weight)) / 5
+          mwCtx.fillStyle = `rgba(150,172,214,${0.035 + 0.07 * k})`
+          mwCtx.fill(path)
+        }
       }
-      const p = projectLocal(local.enu, cam)
-      if (!p.front || !Number.isFinite(p.x) || !Number.isFinite(p.y)) {
-        started = false
-        continue
-      }
-      if (!started) {
-        path.moveTo(p.x, p.y)
-        started = true
-      } else {
-        path.lineTo(p.x, p.y)
-      }
-      anyVisible = true
-    }
-    if (anyVisible) {
-      path.closePath()
-      ctx.fillStyle = `rgba(150,172,214,${mwAlpha})`
-      ctx.fill(path)
+
+      // 整团一次性重模糊，边界化进夜空；不裁地平线，整幅铺满交给地面层遮挡。
+      const blurPx = Math.max(18, Math.round(width * 0.02))
+      ctx.filter = `blur(${blurPx}px)`
+      ctx.globalCompositeOperation = 'lighter'
+      ctx.globalAlpha = 0.7 * (1 - 0.6 * daylight)
+      ctx.drawImage(mwLayer, 0, 0, width, height)
+      ctx.filter = 'none'
+      ctx.globalCompositeOperation = 'source-over'
+      ctx.globalAlpha = 1
     }
   }
-  ctx.filter = 'none'
-  ctx.globalCompositeOperation = 'source-over'
-  ctx.restore()
 
   // --- stars (fade toward the horizon instead of a hard cut, so sky & ground blend) ---
   const starFactor = 1 - 0.55 * daylight

@@ -82,7 +82,10 @@ async function loadCatalog(): Promise<Catalog> {
   if (milkyway) {
     for (const band of milkyway.bands) {
       for (const ring of band.rings) {
-        catalog.mw.push(ring.map(([ra, dec]) => raDecToVector(ra, dec)))
+        catalog.mw.push({
+          points: ring.map(([ra, dec]) => raDecToVector(ra, dec)),
+          weight: band.weight,
+        })
       }
     }
   }

@@ -57,9 +57,10 @@ export function makeCamera(
   right = normalize(right)
   const up = normalize(cross(right, forward))
 
-  const scaleH = width / 2 / Math.tan((opts.hFov * DEG2RAD) / 4)
   const scaleV = height / 2 / Math.tan((opts.vFov * DEG2RAD) / 4)
-  const scale = Math.min(scaleH, scaleV)
+  // 以垂直视野为准：竖屏手机若取 min(scaleH, scaleV) 会把整片天空压小，
+  // 用 scaleV 让天空保持自然比例，横向超出画面即可。
+  const scale = scaleV
 
   const horizonOffset = Math.tan((alt * DEG2RAD) / 2) * scale
   const cy = Math.max(
