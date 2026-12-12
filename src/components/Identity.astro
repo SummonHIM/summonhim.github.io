@@ -9,7 +9,7 @@ const qq = links.find((l) => l.label === 'QQ')
 
 <section class="identity">
   <div class="logo-wrap">
-    <Logo size={132} />
+    <Logo size={160} />
   </div>
   <h1>{profile.name}</h1>
 
@@ -156,7 +156,7 @@ const qq = links.find((l) => l.label === 'QQ')
   }
 
   .sig {
-    display: inline-flex;
+    display: none;
     align-items: flex-end;
     gap: 1.5px;
     height: 10px;
@@ -298,6 +298,8 @@ const qq = links.find((l) => l.label === 'QQ')
     background: #12151c;
     color: var(--text);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    /* 弹窗是 .content(pointer-events:none) 的后代，需显式恢复可点击 */
+    pointer-events: auto;
   }
 
   .contact-dialog::backdrop {
@@ -374,7 +376,11 @@ const qq = links.find((l) => l.label === 'QQ')
       transform: none;
     }
 
-    /* 触屏没有悬停，隐藏提示气泡，仅保留信号格颜色 */
+    /* 触屏没有悬停：显示信号格，隐藏提示气泡 */
+    .sig {
+      display: inline-flex;
+    }
+
     .tip {
       display: none;
     }
