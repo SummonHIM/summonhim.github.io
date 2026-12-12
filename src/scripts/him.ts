@@ -9,7 +9,7 @@ export function initHimEasterEgg(): void {
   const target = Math.floor(Math.random() * (max - min + 1)) + min
   let count = 0
 
-  const trigger = (): void => {
+  him.addEventListener('click', () => {
     count += 1
     if (count >= target) {
       window.open(
@@ -18,14 +18,6 @@ export function initHimEasterEgg(): void {
         'noopener',
       )
       count = 0
-    }
-  }
-
-  him.addEventListener('click', trigger)
-  him.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault()
-      trigger()
     }
   })
 }
