@@ -13,6 +13,7 @@ import { evaluateReactions } from './reactions'
 import { renderSky, type Catalog } from './render'
 import { raDecToVector } from './vec'
 import { requestLocation } from './observe'
+import { showToast } from '../scripts/toast'
 
 interface StarFile {
   stars: number[][]
@@ -87,14 +88,6 @@ async function loadCatalog(): Promise<Catalog> {
   }
 
   return catalog
-}
-
-function showToast(message: string): void {
-  const el = document.getElementById('sky-toast')
-  if (!el) return
-  el.textContent = message
-  el.classList.add('is-visible')
-  window.setTimeout(() => el.classList.remove('is-visible'), 5000)
 }
 
 export async function initSky(): Promise<void> {

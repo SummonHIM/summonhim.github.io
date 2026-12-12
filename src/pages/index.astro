@@ -5,6 +5,7 @@ import SkyCanvas from '../components/SkyCanvas.astro'
 import Identity from '../components/Identity.astro'
 import Ground from '../components/Ground.astro'
 import Footer from '../components/Footer.astro'
+import Toast from '../components/Toast.astro'
 ---
 
 <Layout lockTheme>
@@ -20,7 +21,7 @@ import Footer from '../components/Footer.astro'
     <Ground />
     <Footer variant="ground" />
 
-    <div id="sky-toast" class="sky-toast" role="status" aria-live="polite" />
+    <Toast />
   </main>
 </Layout>
 
@@ -53,40 +54,5 @@ import Footer from '../components/Footer.astro'
 
   .content :global(.identity) {
     pointer-events: auto;
-  }
-
-  .sky-toast {
-    position: absolute;
-    left: 50%;
-    bottom: 5.5rem;
-    z-index: 40;
-    max-width: calc(100vw - 2rem);
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: rgba(12, 16, 24, 0.82);
-    color: var(--text-muted);
-    font-size: 0.82rem;
-    line-height: 1.5;
-    text-align: center;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(6px);
-    pointer-events: none;
-    opacity: 0;
-    transform: translate(-50%, 10px);
-    transition:
-      opacity 0.35s ease,
-      transform 0.35s ease;
-  }
-
-  .sky-toast.is-visible {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .sky-toast {
-      transition: none;
-    }
   }
 </style>

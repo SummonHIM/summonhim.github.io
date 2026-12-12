@@ -1,0 +1,113 @@
+---
+interface Props {
+  id?: string
+}
+
+const { id = 'sky-toast' } = Astro.props
+---
+
+<div id={id} class="toast" role="status" aria-live="polite">
+  <span class="toast-icon" aria-hidden="true">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path
+        d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"
+      ></path>
+      <circle cx="12" cy="10" r="3"></circle>
+    </svg>
+  </span>
+  <span class="toast-text" data-toast-text></span>
+</div>
+
+<style>
+  .toast {
+    position: absolute;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
+    background: rgba(12, 16, 24, 0.82);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+
+    /* 手机：底部居中的圆角方框（不是胶囊） */
+    left: 50%;
+    bottom: 5.5rem;
+    max-width: calc(100vw - 2rem);
+    padding: 0.55rem 0.9rem;
+    border-radius: 12px;
+    justify-content: center;
+    text-align: center;
+    transform: translate(-50%, 10px);
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .toast-icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--accent);
+    opacity: 0.9;
+  }
+
+  .toast-icon :global(svg) {
+    display: block;
+    width: 15px;
+    height: 15px;
+  }
+
+  .toast-text {
+    min-width: 0;
+  }
+
+  /* 电脑：右上角直角圆角方框 */
+  @media (min-width: 768px) {
+    .toast {
+      left: auto;
+      right: 1.25rem;
+      bottom: auto;
+      top: 76px;
+      max-width: 330px;
+      padding: 0.7rem 0.95rem;
+      border-radius: 6px;
+      justify-content: flex-start;
+      align-items: flex-start;
+      text-align: left;
+      transform: translateY(-10px);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-icon {
+      margin-top: 1px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast {
+      transition: none;
+    }
+  }
+</style>
