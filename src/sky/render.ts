@@ -108,7 +108,7 @@ export function starRadius(mag: number): number {
   return Math.max(0.55, Math.min(2.8, 0.6 + (6 - mag) * 0.32))
 }
 
-function starAlpha(mag: number): number {
+export function starAlpha(mag: number): number {
   return Math.max(0.34, Math.min(1, 0.36 + (6 - mag) * 0.09))
 }
 
@@ -138,7 +138,10 @@ export function renderSky(options: RenderOptions): void {
   // --- sky base, brighter as the sun climbs (but never a bright white day) ---
   const sky = ctx.createLinearGradient(0, 0, 0, height)
   sky.addColorStop(0, rgb(mixRgb([4, 6, 11], [40, 56, 84], daylight * 0.6)))
-  sky.addColorStop(0.55, rgb(mixRgb([7, 10, 18], [52, 70, 100], daylight * 0.55)))
+  sky.addColorStop(
+    0.55,
+    rgb(mixRgb([7, 10, 18], [52, 70, 100], daylight * 0.55)),
+  )
   sky.addColorStop(1, rgb(mixRgb([10, 17, 32], [70, 88, 116], daylight * 0.48)))
   ctx.fillStyle = sky
   ctx.fillRect(0, 0, width, height)
