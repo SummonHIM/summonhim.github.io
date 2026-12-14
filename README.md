@@ -21,7 +21,15 @@ npm run build      # 输出到 dist/
 npm run preview    # 预览构建结果
 npm run check      # 类型检查
 npm run test       # 单元测试（vitest）
+npm run test:e2e   # 端到端测试（Playwright，会先构建再起 preview）
 ```
+
+首次跑 E2E 需要浏览器：`npx playwright install chromium`。
+
+测试分层：
+
+- `src/**/*.test.ts` —— 单元与组件级测试；其中 `src/sky/data.integrity.test.ts` 直接校验 `public/sky/*.json`（黄道十二宫齐全、坐标合法、彩蛋锚点落在天蝎座内）。
+- `e2e/*.spec.ts` —— 对构建产物跑真实浏览器：星图是否真的画出像素、联系弹窗、主题切换、内页往返、移动端无横向溢出。
 
 ## 数据与资源
 

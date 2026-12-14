@@ -12,7 +12,9 @@
     "test:watch": "vitest",
     "sky:data": "node scripts/build-sky-data.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
     "astro": "^5.7.0",
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@playwright/test": "^1.64.1",
     "happy-dom": "^20.14.5",
     "prettier": "^3.9.8",
     "prettier-plugin-astro": "^1.0.1",
