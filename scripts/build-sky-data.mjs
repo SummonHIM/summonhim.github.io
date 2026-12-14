@@ -26,6 +26,7 @@ const CURATED = {
   Leo: '狮子座',
   Vir: '处女座',
   Lib: '天秤座',
+  Sco: '天蝎座',
   Sgr: '人马座',
   Cap: '摩羯座',
   Aqr: '水瓶座',
